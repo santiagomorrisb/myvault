@@ -123,20 +123,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 4. FORMULARIO DE CONTACTO (EmailJS) ---
     const contactForm = document.getElementById('contact-form');
-    
+
     if (contactForm) {
         // Enlazar el botón de privacidad del formulario al modal existente
         const formPrivacyLink = document.getElementById('link-privacy-form');
         const privacyModal = document.getElementById('privacy-modal'); // Asegúrate de que el ID coincida con tu modal
-        
-        if(formPrivacyLink && privacyModal) {
+
+        if (formPrivacyLink && privacyModal) {
             formPrivacyLink.addEventListener('click', (e) => {
                 e.preventDefault();
                 privacyModal.classList.remove('hidden');
             });
         }
 
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', function (e) {
             e.preventDefault();
 
             // Elementos UI
@@ -151,14 +151,28 @@ document.addEventListener('DOMContentLoaded', () => {
             btnText.innerText = 'Enviando...';
             btnIcon.classList.add('hidden');
             spinner.classList.remove('hidden');
-            
+
             // Ocultar alerta previa
             alertBox.classList.add('hidden');
             alertBox.className = "hidden p-4 rounded-lg text-sm text-center";
 
             // Datos de EmailJS (Tus IDs)
-            const serviceID = "service_4z2hvs2"; 
-            const templateID = "template_6khiw1n"; 
+            const serviceID = "service_4z2hvs2";
+            const templateID = "template_6khiw1n";
+
+            // Crear un input oculto dinámicamente para la hora si no existe
+            let timeInput = this.querySelector('input[name="time"]');
+            if (!timeInput) {
+                timeInput = document.createElement('input');
+                timeInput.type = 'hidden';
+                timeInput.name = 'time';
+                this.appendChild(timeInput);
+            }
+            // Poner la hora actual formateada
+            timeInput.value = new Date().toLocaleString('es-ES', {
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            });
 
             emailjs.sendForm(serviceID, templateID, this)
                 .then(() => {
@@ -167,12 +181,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     spinner.classList.add('hidden');
                     btnIcon.classList.remove('hidden');
                     btnText.innerText = '¡Mensaje Enviado!';
-                    
+
                     // Alerta Verde (Tailwind)
                     alertBox.classList.remove('hidden');
                     alertBox.classList.add('bg-green-100', 'text-green-700', 'border', 'border-green-200');
                     alertBox.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Recibido. Te contactaremos pronto.';
-                    
+
                     contactForm.reset();
 
                     setTimeout(() => {
