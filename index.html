@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyVault IT | Seguridad e Infraestructura Crítica</title>
+    <link rel="icon" href="assets/img/favicon.ico">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    /* Navy Oscuro (Texto/Footer) */
+                            primary: '#2563eb', /* Azul Royal (Botones) */
+                            accent: '#06b6d4',  /* Cyan (Detalles Tech) */
+                            light: '#f8fafc'    /* Gris muy claro (Fondos) */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(37, 99, 235, 0.15)',
+                        'card': '0 10px 30px -5px rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Animación suave para elementos que aparecen */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-primary selection:text-white">
+
+    <nav id="mainNav"
+        class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img class="h-10 w-auto rounded-md shadow-sm" src="assets/img/logo.jpg" alt="MyVault Logo">
+                    <span class="ml-3 font-bold text-xl tracking-tight text-brand-dark">MyVault<span
+                            class="text-brand-primary">.IT</span></span>
+                </div>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#soluciones"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-primary transition">Soluciones</a>
+                    <a href="#empresa"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-primary transition">Empresa</a>
+                    <a href="#contacto"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-primary transition">Soporte</a>
+                    <a href="login.html"
+                        class="bg-brand-dark text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-slate-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fas fa-lock text-xs"></i> Área Cliente
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#soluciones"
+                    class="block px-3 py-3 text-base font-medium text-slate-700 hover:bg-gray-50 rounded-md">Soluciones</a>
+                <a href="#empresa"
+                    class="block px-3 py-3 text-base font-medium text-slate-700 hover:bg-gray-50 rounded-md">Empresa</a>
+                <a href="login.html"
+                    class="block px-3 py-3 text-base font-bold text-brand-primary bg-blue-50 rounded-md mt-2">Acceder al
+                    Panel</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-brand-light">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-500 rounded-full opacity-5 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-cyan-400 rounded-full opacity-5 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <span
+                        class="inline-block py-1 px-3 rounded-full bg-blue-100 text-brand-primary text-xs font-bold tracking-wider uppercase mb-4 fade-in-up">
+                        Infraestructura Crítica
+                    </span>
+                    <h1
+                        class="text-4xl lg:text-6xl font-extrabold text-brand-dark leading-tight mb-6 fade-in-up delay-100">
+                        Seguridad que <br> <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent">Nunca
+                            Duerme</span>
+                    </h1>
+                    <p
+                        class="text-lg text-slate-500 mb-8 leading-relaxed max-w-lg mx-auto lg:mx-0 fade-in-up delay-200">
+                        Gestión de activos, redundancia de red y ciberseguridad defensiva. Diseñamos la arquitectura que
+                        sostiene a las empresas líderes.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start fade-in-up delay-300">
+                        <a href="#contacto"
+                            class="bg-brand-primary text-white px-8 py-3.5 rounded-lg font-bold text-lg hover:bg-blue-700 transition shadow-lg hover:shadow-blue-500/30">
+                            Solicitar Auditoría
+                        </a>
+                        <a href="#soluciones"
+                            class="px-8 py-3.5 rounded-lg font-semibold text-lg text-slate-600 border border-gray-300 hover:border-brand-dark hover:text-brand-dark transition bg-white">
+                            Ver Servicios
+                        </a>
+                    </div>
+                </div>
+                <div class="relative lg:block fade-in-up delay-200">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        alt="Server Data"
+                        class="rounded-2xl shadow-2xl transform rotate-1 hover:rotate-0 transition duration-500 border border-gray-200">
+
+                    <div
+                        class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-4 animate-bounce border border-gray-100">
+                        <div class="bg-green-100 p-3 rounded-full text-green-600">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-semibold uppercase">Estado del Sistema</p>
+                            <p class="font-bold text-brand-dark">100% Operativo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="soluciones" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">Soluciones Integrales</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Tecnología enterprise adaptada a tus necesidades de
+                    seguridad y escalabilidad.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div
+                    class="group bg-white p-8 rounded-2xl border border-gray-100 shadow-card hover:shadow-xl hover:border-brand-primary/30 transition duration-300">
+                    <div
+                        class="w-14 h-14 bg-blue-50 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Gestión de Inventario</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Control total de activos físicos y virtuales.
+                        Actualización en tiempo real de licencias y hardware.</p>
+                </div>
+
+                <div
+                    class="group bg-white p-8 rounded-2xl border border-gray-100 shadow-card hover:shadow-xl hover:border-brand-accent/30 transition duration-300">
+                    <div
+                        class="w-14 h-14 bg-cyan-50 text-brand-accent rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Ciberseguridad SOC</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Defensa perimetral con Firewalls Next-Gen.
+                        Detección de intrusiones y respuesta ante incidentes.</p>
+                </div>
+
+                <div
+                    class="group bg-white p-8 rounded-2xl border border-gray-100 shadow-card hover:shadow-xl hover:border-indigo-500/30 transition duration-300">
+                    <div
+                        class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Redundancia HA</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Arquitecturas de Alta Disponibilidad. Tu negocio
+                        sigue funcionando incluso si falla un servidor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('assets/img/grid-pattern.svg')] opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center relative z-10">
+            <div>
+                <p class="text-4xl font-bold text-brand-accent mb-1">+500</p>
+                <p class="text-sm text-slate-400">Servidores Gestionados</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold text-brand-accent mb-1">99.9%</p>
+                <p class="text-sm text-slate-400">Uptime Garantizado</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold text-brand-accent mb-1">24/7</p>
+                <p class="text-sm text-slate-400">Soporte Crítico</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold text-brand-accent mb-1">Zero</p>
+                <p class="text-sm text-slate-400">Brechas de Seguridad</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-24 bg-brand-light relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+                <div>
+                    <span
+                        class="text-brand-primary font-bold tracking-wider uppercase text-sm mb-2 block">Hablemos</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-6">Contacta con nuestros expertos
+                    </h2>
+                    <p class="text-slate-500 text-lg mb-12 leading-relaxed">
+                        ¿Tienes dudas sobre cómo asegurar tu infraestructura? Nuestro equipo de ingenieros responde en
+                        menos de 24 horas laborables.
+                    </p>
+
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-white rounded-lg shadow-sm border border-gray-100 flex items-center justify-center text-brand-primary flex-shrink-0">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-brand-dark">Correo Electrónico</h3>
+                                <p class="text-slate-500 text-sm mb-1">Para consultas generales y presupuestos.</p>
+                                <a href="mailto:info@myvault.it"
+                                    class="text-brand-primary font-medium hover:underline">info@myvault.it</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-white rounded-lg shadow-sm border border-gray-100 flex items-center justify-center text-brand-primary flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-brand-dark">Oficinas Centrales</h3>
+                                <p class="text-slate-500 text-sm">Parque Tecnológico, Edificio MyVault.<br>Ferrol,
+                                    Galicia, España.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-12 h-12 bg-white rounded-lg shadow-sm border border-gray-100 flex items-center justify-center text-brand-primary flex-shrink-0">
+                                <i class="fas fa-headset text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-brand-dark">Soporte Técnico</h3>
+                                <p class="text-slate-500 text-sm">Disponible 24/7 para clientes con plan Fortress.</p>
+                                <span class="text-brand-dark font-mono bg-gray-100 px-2 py-1 rounded text-xs">+34 900
+                                    123 456</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-card border border-gray-100">
+                    <form id="contact-form" class="space-y-6">
+                        <input type="hidden" name="to_name" value="Equipo MyVault">
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Nombre</label>
+                                <input type="text" name="from_name" required placeholder="Tu nombre"
+                                    class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Empresa</label>
+                                <input type="text" name="company" placeholder="Nombre empresa"
+                                    class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Correo Electrónico</label>
+                            <input type="email" name="reply_to" required placeholder="tu@email.com"
+                                class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Asunto</label>
+                            <select name="subject"
+                                class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition">
+                                <option value="Presupuesto">Solicitar Presupuesto</option>
+                                <option value="Auditoria">Auditoría de Seguridad</option>
+                                <option value="Soporte">Soporte Técnico</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Mensaje</label>
+                            <textarea name="message" rows="4" required placeholder="¿Cómo podemos ayudarte?"
+                                class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 focus:bg-white focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition resize-none"></textarea>
+                        </div>
+
+                        <div id="form-alert" class="hidden p-4 rounded-lg text-sm text-center"></div>
+
+                        <button type="submit" id="btn-enviar"
+                            class="w-full bg-brand-dark text-white font-bold py-4 rounded-lg hover:bg-slate-800 transition shadow-lg flex justify-center items-center gap-2 group">
+                            <span id="btn-text">Enviar Mensaje</span>
+                            <i id="btn-icon"
+                                class="fas fa-paper-plane group-hover:translate-x-1 transition-transform"></i>
+                            <div id="btn-spinner"
+                                class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin">
+                            </div>
+                        </button>
+
+                        <p class="text-xs text-center text-slate-400 mt-4">
+                            Al enviar este formulario aceptas nuestra <button type="button" id="link-privacy-form"
+                                class="underline hover:text-brand-primary">Política de Privacidad</button>.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center">
+                <img src="assets/img/logo.jpg" alt="Logo"
+                    class="h-8 rounded grayscale opacity-70 hover:grayscale-0 transition">
+                <span class="ml-2 text-slate-500 font-semibold text-sm">© 2025 MyVault IT Solutions</span>
+            </div>
+            <div class="flex gap-6 text-sm text-slate-500">
+                <button id="open-privacy-footer" class="hover:text-brand-primary transition">Política de
+                    Privacidad</button>
+                <button id="open-terms-footer" class="hover:text-brand-primary transition">Términos de Servicio</button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="terms-modal" class="hidden fixed inset-0 z-[80] overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm transition-opacity"></div>
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div
+                class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-2xl border border-gray-100">
+                <div
+                    class="bg-brand-light px-4 py-4 sm:px-6 flex justify-between items-center border-b border-gray-200">
+                    <h3 class="text-lg font-bold text-brand-dark">Términos de Servicio</h3>
+                    <button id="close-terms" class="text-gray-400 hover:text-brand-primary transition"><i
+                            class="fas fa-times text-xl"></i></button>
+                </div>
+                <div class="px-6 py-6 max-h-[60vh] overflow-y-auto text-sm text-slate-600 space-y-4">
+                    <p><strong>1. Aceptación:</strong> Al usar MyVault, aceptas estos términos.</p>
+                    <p><strong>2. Uso del Servicio:</strong> Solo para fines legales y gestión de infraestructura
+                        propia.</p>
+                    <p><strong>3. Responsabilidad:</strong> MyVault no se hace responsable de pérdidas de datos por mal
+                        uso del usuario.</p>
+                    <p><strong>4. Pagos:</strong> Los servicios Premium se facturan mensualmente.</p>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+                    <button id="close-terms-btn" type="button"
+                        class="inline-flex w-full justify-center rounded-lg bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-300 sm:ml-3 sm:w-auto">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookie-banner"
+        class="hidden fixed bottom-0 left-0 w-full bg-slate-900 text-white p-4 z-[100] shadow-[0_-5px_20px_rgba(0,0,0,0.3)] border-t border-slate-700">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-gray-300 text-center md:text-left">
+                <p><i class="fas fa-cookie-bite text-brand-accent mr-2"></i><strong>Privacidad:</strong> Usamos cookies
+                    para asegurar el funcionamiento del portal.</p>
+            </div>
+            <div class="flex gap-3">
+                <button id="reject-cookies"
+                    class="px-4 py-2 rounded-lg text-sm font-medium border border-gray-600 hover:bg-gray-800 text-gray-300 transition">Rechazar</button>
+                <button id="accept-cookies"
+                    class="px-6 py-2 rounded-lg text-sm font-bold bg-brand-primary hover:bg-blue-600 text-white shadow-lg transition">Aceptar
+                    Todo</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="privacy-modal" class="hidden fixed inset-0 z-[70] overflow-y-auto" aria-labelledby="modal-title"
+        role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div
+                class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-2xl border border-gray-100">
+
+                <div class="bg-brand-dark px-4 py-4 sm:px-6 flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fas fa-user-shield text-brand-accent"></i> Política de Privacidad
+                    </h3>
+                    <button id="close-modal" class="text-gray-400 hover:text-white transition focus:outline-none">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="px-6 py-6 max-h-[60vh] overflow-y-auto text-sm text-slate-600 space-y-4">
+                    <p><strong>1. Responsable:</strong> MyVault Soluciones IT SL. Tratamos tus datos con fines de
+                        seguridad y contacto comercial.</p>
+                    <p><strong>2. Datos:</strong> Recopilamos IP (seguridad), cookies de sesión y datos de formularios.
+                    </p>
+                    <p><strong>3. Finalidad:</strong>
+                    <ul class="list-disc ml-5 mt-1 space-y-1">
+                        <li>Garantizar la seguridad de la infraestructura.</li>
+                        <li>Gestionar el acceso al Área de Clientes.</li>
+                        <li>Análisis estadístico anónimo.</li>
+                    </ul>
+                    </p>
+                    <p><strong>4. Derechos:</strong> Puedes acceder, rectificar o eliminar tus datos escribiendo a
+                        dpo@myvault.it.</p>
+                    <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 text-blue-800 text-xs mt-4">
+                        <i class="fas fa-info-circle mr-1"></i> Cumplimos estrictamente con el RGPD (UE 2016/679) y la
+                        LSSI-CE.
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+                    <button id="close-modal-btn" type="button"
+                        class="inline-flex w-full justify-center rounded-lg bg-brand-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-600 sm:ml-3 sm:w-auto">
+                        Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+            (function () {
+                // Inicializamos con tu Public Key
+                emailjs.init("dfOGDWB7hMMf92mxb");
+            })();
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
