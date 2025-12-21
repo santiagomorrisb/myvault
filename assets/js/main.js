@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Datos de EmailJS (Tus IDs)
             const serviceID = "service_4z2hvs2"; 
-            const templateID = "template_6oornva"; 
+            const templateID = "template_6khiw1n"; 
 
             emailjs.sendForm(serviceID, templateID, this)
                 .then(() => {
