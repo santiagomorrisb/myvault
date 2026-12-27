@@ -1,56 +1,46 @@
-document.addEventListener('DOMContentLoaded', () => {
-    cargarDatos();
-    setInterval(cargarDatos, 10000); // Refresco automático
+const ESTADOS = {
+    ONLINE: { icono: 'fa-check-circle', clases: 'bg-green-50 text-green-700 border-green-200' },
+    WARNING: { icono: 'fa-exclamation-triangle', clases: 'bg-amber-50 text-amber-800 border-amber-200' },
+    OFFLINE: { icono: 'fa-times-circle', clases: 'bg-red-50 text-red-700 border-red-200' },
+    PENDIENTE: { icono: 'fa-clock', clases: 'bg-slate-100 text-slate-600 border-slate-200' },
+};
+
+function celda(contenido, clases = '') {
+    const td = document.createElement('td');
+    td.className = `px-6 py-4 ${clases}`;
+    td.append(contenido); // append() trata el texto como texto, nunca como HTML
+    return td;
+}
+
+function etiquetaEstado(estado) {
+    const { icono, clases } = ESTADOS[estado];
+    const etiqueta = document.createElement('span');
+    etiqueta.className = `inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold ${clases}`;
+    const i = document.createElement('i');
+    i.className = `fas ${icono}`;
+    etiqueta.append(i, estado);
+    return etiqueta;
+}
+
+function pintarPanel() {
+    const filas = dispositivosDemo().map(d => {
+        const tr = document.createElement('tr');
+        tr.append(
+            celda(`#${d.id}`, 'font-mono text-slate-500'),
+            celda(d.empresa, 'font-semibold text-brand-dark'),
+            celda(d.hostname),
+            celda(d.ip || 'N/A', 'font-mono text-slate-500'),
+            celda(d.sistema),
+            celda(etiquetaEstado(d.estado), 'text-center'),
+        );
+        return tr;
+    });
+    document.getElementById('dashboard-data').replaceChildren(...filas);
+}
+
+document.getElementById('reiniciar-demo').addEventListener('click', () => {
+    borrarDemo();
+    pintarPanel();
 });
 
-function cargarDatos() {
-    // Apuntamos a la carpeta API
-    fetch('api/dashboard.php')
-        .then(res => res.json())
-        .then(data => {
-            const tbody = document.getElementById('dashboard-data');
-            const timeDisplay = document.getElementById('last-update');
-            
-            // Actualizar hora
-            const now = new Date();
-            timeDisplay.innerHTML = `<i class="fas fa-sync-alt me-1"></i> Sincronizado: ${now.toLocaleTimeString()}`;
-
-            if (data.error) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger">${data.error}</td></tr>`;
-                return;
-            }
-
-            if (data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Sin activos registrados.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = '';
-            data.forEach(row => {
-                // Lógica visual de estado
-                let badgeColor = 'bg-secondary';
-                let icon = 'fa-question';
-
-                if(row.estado === 'ONLINE') { badgeColor = 'bg-success bg-opacity-25 text-success border border-success'; icon = 'fa-check-circle'; }
-                if(row.estado === 'OFFLINE') { badgeColor = 'bg-danger bg-opacity-25 text-danger border border-danger'; icon = 'fa-times-circle'; }
-                if(row.estado === 'WARNING') { badgeColor = 'bg-warning bg-opacity-25 text-warning border border-warning'; icon = 'fa-exclamation-triangle'; }
-
-                const tr = `
-                    <tr>
-                        <td class="font-monospace text-muted">#${row.id_disp}</td>
-                        <td class="fw-bold text-white">${row.empresa}</td>
-                        <td class="text-info">${row.hostname}</td>
-                        <td class="font-monospace text-muted">${row.ip_vpn || 'N/A'}</td>
-                        <td><i class="fab fa-windows me-2 text-muted"></i>${row.so_version}</td>
-                        <td>
-                            <span class="badge ${badgeColor} p-2">
-                                <i class="fas ${icon} me-1"></i> ${row.estado}
-                            </span>
-                        </td>
-                    </tr>
-                `;
-                tbody.innerHTML += tr;
-            });
-        })
-        .catch(err => console.error("Error API:", err));
-}
+pintarPanel();
