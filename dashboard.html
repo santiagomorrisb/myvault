@@ -2,7 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard NOC | MyVault</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Demo del panel NOC | MyVault</title>
     <link rel="icon" href="assets/img/favicon.ico">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -24,23 +26,28 @@
             <span class="font-semibold text-lg tracking-wide">MyVault NOC</span>
         </div>
         <div class="flex items-center gap-4">
-            <span class="text-xs bg-green-500/20 text-green-400 px-3 py-1 rounded-full border border-green-500/30 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Sistema Online
-            </span>
-            <button onclick="logout()" class="text-gray-400 hover:text-white transition"><i class="fas fa-sign-out-alt"></i></button>
+            <span class="text-xs bg-amber-400/20 text-amber-200 px-3 py-1 rounded-full border border-amber-400/30">Demo</span>
+            <a href="index.html" aria-label="Volver al sitio" class="text-gray-300 hover:text-white transition"><i class="fas fa-sign-out-alt"></i></a>
         </div>
     </nav>
 
+    <p class="bg-amber-50 text-amber-900 border-b border-amber-200 px-6 py-2.5 text-sm text-center">
+        <strong>Demostración.</strong> Clientes, equipos y estados son ficticios. Nada de lo que escribas sale de tu navegador.
+    </p>
+
     <div class="max-w-7xl mx-auto px-4 py-8">
         
-        <div class="flex flex-col md:flex-row justify-between items-end md:items-center mb-8 gap-4">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
             <div>
                 <h1 class="text-2xl font-bold text-brand-dark">Monitorización de Activos</h1>
-                <p class="text-sm text-slate-500 mt-1" id="last-update"><i class="fas fa-sync fa-spin mr-1"></i> Sincronizando...</p>
+                <p class="text-sm text-slate-500 mt-1">Ejemplo de cómo se vería el estado de los equipos de cada cliente.</p>
             </div>
-            <a href="registro_cliente.html" class="bg-brand-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-600 transition shadow-md flex items-center gap-2">
-                <i class="fas fa-plus"></i> Nuevo Activo
-            </a>
+            <div class="flex items-center gap-3">
+                <button id="reiniciar-demo" type="button" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-600 border border-gray-300 hover:bg-white transition">Reiniciar demo</button>
+                <a href="registro_cliente.html" class="bg-brand-primary text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-600 transition shadow-md flex items-center gap-2">
+                    <i class="fas fa-plus"></i> Nuevo cliente
+                </a>
+            </div>
         </div>
 
         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
@@ -57,19 +64,13 @@
                         </tr>
                     </thead>
                     <tbody id="dashboard-data" class="text-sm text-slate-700 divide-y divide-gray-100">
-                        <tr>
-                            <td colspan="6" class="px-6 py-8 text-center text-slate-400">
-                                <i class="fas fa-circle-notch fa-spin text-2xl mb-2"></i><br>Cargando datos seguros...
-                            </td>
-                        </tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 
-    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/demo-data.js"></script>
     <script src="assets/js/dashboard.js"></script>
-    <script>checkAuth();</script>
 </body>
 </html>
